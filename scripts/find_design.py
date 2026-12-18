@@ -220,7 +220,7 @@ def score_site(
     #   and preserve document priority order (docOrder).
     # - Tier 1 sites with only weak/synonym match do NOT jump over strong Tier 2 matches.
     if site["tier"] == 1:
-        doc_bonus = (25.0 - float(site["docOrder"] or 24)) * 0.45
+        doc_bonus = (31.0 - float(site["docOrder"] or 30)) * 0.35
         if direct_relevance >= 12.0:
             tier_boost = 34.0
         elif direct_relevance >= 6.0:

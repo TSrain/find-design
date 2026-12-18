@@ -1,6 +1,6 @@
 ---
 name: find-design
-description: Recommend quality-ranked design reference websites tailored to what the user wants to create (UI/UX, web landing pages, frontend motion/WebGL, typography, color systems, motion design, AI video, film shots, 3D/CG, or branding). Prioritizes 24 curated core sites in document order and supplements from a 100-site library. Use when the user runs /find-design or asks to find design references, inspiration sites, or visual benchmarks (找设计参考、想做 XX 找参考网站、设计灵感排行).
+description: Recommend quality-ranked design reference websites tailored to what the user wants to create (UI/UX, web landing pages, frontend motion/WebGL, typography, color systems, motion design, AI video, film shots, 3D/CG, or branding). Prioritizes 30 curated core sites in document order and supplements from a 100-site library. Use when the user runs /find-design or asks to find design references, inspiration sites, or visual benchmarks (找设计参考、想做 XX 找参考网站、设计灵感排行).
 ---
 
 # find-design · 设计参考网站智能排行检索
@@ -9,8 +9,8 @@ description: Recommend quality-ranked design reference websites tailored to what
 
 ## 排行与筛选原则
 
-1. **核心优先（★ Tier 1，24 站）**：源自个人精选文档的 24 个高频核心站，在命中用户需求时**优先排在前列**，且同领域内遵循精选文档的优先顺位。
-2. **优质补充（✦ Tier 2，76 站）**：在核心站之后，或面对核心库未直接覆盖的细分需求（如配色工具、B 端 SaaS、shadcn 换皮、游戏 UI、免费 CC0 3D 资产、品牌换标）时，按行业口碑与贴合度补充。
+1. **核心优先（★ Tier 1，30 站）**：源自个人精选文档的 30 个高频核心站，在命中用户需求时**优先排在前列**，且同领域内遵循精选文档的优先顺位。
+2. **优质补充（✦ Tier 2，70 站）**：在核心站之后，或面对核心库未直接覆盖的细分需求（如 B 端 SaaS、shadcn 换皮、游戏 UI、免费 CC0 3D 资产、品牌换标）时，按行业口碑与贴合度补充。
 3. **贴合优先、宁缺毋滥**：只保留与当前创作目标真正相关的网站（默认输出 **5–8 个**），绝不为凑数强塞无关领域的 Tier 1 站点。
 4. **链接零编造**：所有推荐网址必须严格来自 `data/sites.json` 或 [references/catalog.md](references/catalog.md)。
 
@@ -35,7 +35,7 @@ python3 scripts/find_design.py "<提炼后的中英文关键词>" --top 10 --jso
 常用可选参数：
 - `--category <id>`：限定领域（运行 `--list-categories` 查看全部 9 个分类 ID）
 - `--free-only`：仅保留免费或含免费额度的网站（过滤纯付费站）
-- `--core-only`：仅在 24 个 Tier 1 核心精选站中检索
+- `--core-only`：仅在 30 个 Tier 1 核心精选站中检索
 - `--awards-only`：仅筛选国际权威设计奖项
 - `--top <N>`：控制返回条数（默认 8）
 
@@ -69,12 +69,12 @@ python3 scripts/find_design.py "<提炼后的中英文关键词>" --top 10 --jso
 **示例 1：产品 + 落地页 + 动效**
 - 用户输入：`/find-design 我想做一个暗黑风格的 AI SaaS 官网和定价页，带点克制的微交互，顺便去一下 AI 味`
 - 检索命令：`python3 scripts/find_design.py "暗黑 深色模式 AI SaaS 官网 定价页 微交互 去AI味" --top 10 --json`
-- 输出重点：优先排入 `★ 核心优先` 的 **Mobbin**（看成熟订阅定价页）、**awesome-design-md**（定品牌级令牌）、**Awwwards** / **Minimal Gallery**（校对版面克制感）、**Rauno Freiberg** / **Motion 官方示例**（拿克制微交互与代码）；再由 `✦ 优质补充` 补入 **Dark Mode Design**（黑底层次）、**Impeccable** / **Vercel Web Interface Guidelines**（去 AI 味自查）或 **SaaSFrame**。
+- 输出重点：优先排入 `★ 核心优先` 的 **Mobbin**（看成熟订阅定价页）、**awesome-design-md**（定品牌级令牌）、**Vercel Web Interface Guidelines**（上线前细节与去 AI 味自查）、**Recent（原 Godly）** / **Minimal Gallery**（校对当下风格与留白克制感）、**Rauno Freiberg** / **Motion 官方示例**（拿克制微交互与代码）；再由 `✦ 优质补充` 补入 **Dark Mode Design**（黑底层次）、**Impeccable**（AI 界面反模式检查）或 **SaaSFrame**。
 
 **示例 2：AI 视频 + 电影感镜头**
 - 用户输入：`/find-design 我想用 AI 生成一支赛博雨夜电影感广告短片，不知道怎么定构图和写运镜提示词`
 - 检索命令：`python3 scripts/find_design.py "AI视频 电影感 广告 短片 构图 运镜 光影 提示词" --top 10 --json`
-- 输出重点：优先排入 `★ 核心优先` 的 **Flim**（自然语言搜雨夜霓虹镜头）、**FILMGRAB**（拉片看经典电影布光）、**StudioBinder 镜头语言指南**（查标准英文运镜词写提示词）、**Runway AI Film Festival**（看 AI 短片上限）、**ManvsMachine**（硬核广告光影质感）；再补充 **StillsLab**（免费细粒度镜头筛选）与 **EyeCannndy**（运镜转场动图词典）。
+- 输出重点：优先排入 `★ 核心优先` 的 **Flim**（自然语言搜雨夜霓虹镜头）、**FILMGRAB**（拉片看经典电影布光）、**EyeCannndy**（运镜转场动图词典）、**StudioBinder 镜头语言指南**（查标准英文运镜词写提示词）、**Runway AI Film Festival**（看 AI 短片上限）、**ManvsMachine**（硬核广告光影质感）；再补充 **StillsLab**（免费细粒度镜头筛选）与 **Ciclope Festival**（分影视工种参考）。
 
 ## 参考资源
 - 完整 100 站分类索引：[references/catalog.md](references/catalog.md)
